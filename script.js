@@ -1,43 +1,66 @@
 "use strict";
 
-// Jalur serangan: memasang satu perbaikan menghentikan semua langkah sesudahnya.
-const steps = [...document.querySelectorAll(".stairs li")];
-const buttons = [...document.querySelectorAll(".stairs button")];
-const attackStatus = document.getElementById("attack-status");
-const targetText = document.getElementById("target-text");
-const initialStatus = attackStatus.textContent;
-const initialTarget = targetText.textContent;
+// Navigasi: latar muncul setelah digulir, menu ponsel, dan penanda bagian aktif.
+const nav = document.getElementById("nav");
+const menuButton = document.getElementById("menu-button");
+const links = [...document.querySelectorAll("#menu a")];
 
-function setCut(index) {
-  const active = index >= 0;
+const onScroll = () => nav.classList.toggle("scrolled", scrollY > 20);
+addEventListener("scroll", onScroll, { passive: true });
+onScroll();
 
-  steps.forEach((step, i) => {
-    step.classList.toggle("fixed", i === index);
-    step.classList.toggle("safe", active && i > index);
-  });
-
-  buttons.forEach((button, i) => {
-    button.setAttribute("aria-pressed", String(i === index));
-    button.querySelector(".step-action").textContent =
-      i === index ? "Lepas perbaikan" : "Pasang perbaikan";
-  });
-
-  attackStatus.textContent = active ? buttons[index].dataset.fix : initialStatus;
-  targetText.textContent = active
-    ? "Penyerang tidak pernah sampai ke sini."
-    : initialTarget;
+function setMenu(open) {
+  nav.classList.toggle("open", open);
+  menuButton.setAttribute("aria-expanded", String(open));
+  menuButton.setAttribute("aria-label", open ? "Tutup menu" : "Buka menu");
+  menuButton.querySelector("use").setAttribute("href", open ? "#i-close" : "#i-menu");
 }
+menuButton.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+links.forEach((link) => link.addEventListener("click", () => setMenu(false)));
+addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && nav.classList.contains("open")) {
+    setMenu(false);
+    menuButton.focus();
+  }
+});
 
-buttons.forEach((button, i) => {
+const spy = new IntersectionObserver(
+  (entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      links.forEach((link) => {
+        if (link.hash === `#${entry.target.id}`) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      });
+    }
+  },
+  { rootMargin: "-45% 0px -50% 0px" }
+);
+links.forEach((link) => spy.observe(document.querySelector(link.hash)));
+
+// Cerita proyek dibuka di dialog bawaan browser.
+document.querySelectorAll(".open").forEach((button) => {
   button.addEventListener("click", () => {
-    setCut(button.getAttribute("aria-pressed") === "true" ? -1 : i);
+    const dialog = document.getElementById(button.dataset.dialog);
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  });
+});
+document.querySelectorAll("dialog").forEach((dialog) => {
+  dialog.querySelector(".close").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (event) => {
+    if (event.target !== dialog) return;
+    const box = dialog.getBoundingClientRect();
+    const inside =
+      event.clientX >= box.left && event.clientX <= box.right &&
+      event.clientY >= box.top && event.clientY <= box.bottom;
+    if (!inside) dialog.close();
   });
 });
 
 // Salin alamat email.
 const copyButton = document.getElementById("copy");
 const copyStatus = document.getElementById("copy-status");
-
 copyButton.addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(copyButton.dataset.email);

@@ -8,7 +8,7 @@ Situs ini memakai HTML, CSS, dan JavaScript biasa. Tidak ada proses build. Buka 
 
 - Teks dan proyek: `index.html`
 - Warna: variabel di bagian atas `style.css`
-- Interaksi jalur serangan: `script.js`
+- Menu, dialog proyek, dan tombol salin: `script.js`
 
 ## Domain
 
