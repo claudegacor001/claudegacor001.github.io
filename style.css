@@ -98,8 +98,45 @@ h2 { font-size: clamp(1.75rem, 2.6vw, 2.25rem); font-weight: 800; letter-spacing
 .pill-dark { border-color: var(--dusk); background: rgb(26 20 35 / 0.8); color: var(--paper); }
 .pill-dark:hover { border-color: var(--mauve); background: var(--dusk); }
 
-/* Navigasi */
-.nav {
+/* Karakter white hat yang mengintip dari balik tombol */
+.has-peek { position: relative; }
+.peek {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  width: 4.75rem;
+  height: 3.2rem;
+  margin-left: -2.375rem;
+  pointer-events: none;
+}
+.peek svg { position: absolute; left: 0; width: 100%; }
+.peek-head {
+  bottom: 0;
+  height: 100%;
+  clip-path: inset(0 0 100% 0);
+  transform: translateY(100%);
+  transition: transform 220ms ease-in, clip-path 220ms ease-in;
+}
+.peek-hands {
+  bottom: -0.4rem;
+  opacity: 0;
+  transform: translateY(0.35rem);
+  transition: opacity 120ms, transform 120ms;
+}
+.has-peek:is(:hover, :focus-visible) .peek-head {
+  clip-path: inset(0);
+  transform: none;
+  transition: transform 420ms var(--ease) 90ms, clip-path 420ms var(--ease) 90ms;
+}
+.has-peek:is(:hover, :focus-visible) .peek-hands { opacity: 1; transform: none; }
+.has-peek:is(:hover, :focus-visible) .peek-eyes { animation: look 2.4s ease-in-out 600ms infinite; }
+@keyframes look {
+  0%, 15%, 100% { transform: none; }
+  30%, 50% { transform: translateX(-2.5px); }
+  65%, 85% { transform: translateX(2.5px); }
+}
+
+/* Navigasi */.nav {
   position: fixed;
   inset: 0 0 auto;
   z-index: 20;
@@ -183,6 +220,7 @@ h2 { font-size: clamp(1.75rem, 2.6vw, 2.25rem); font-weight: 800; letter-spacing
 }
 .stage {
   position: relative;
+  z-index: 1;
   place-self: center;
   width: clamp(13.5rem, min(23vw, 44svh), 21rem);
   margin-bottom: 4rem;
@@ -221,6 +259,39 @@ h2 { font-size: clamp(1.75rem, 2.6vw, 2.25rem); font-weight: 800; letter-spacing
 .tags li:nth-child(3n) span::before { background: var(--paper); }
 @keyframes bob { from { translate: 0 -5px; } to { translate: 0 5px; } }
 
+/* Label dibalik warnanya saat disorot, dengan percikan dari script.js */
+.tags span {
+  cursor: default;
+  transition: background-color 180ms, color 180ms, border-color 180ms, scale 220ms var(--ease);
+}
+.tags span::before { transition: background-color 180ms; }
+.tags li:hover { z-index: 2; }
+.tags li:hover span {
+  border-color: var(--paper);
+  background: var(--paper);
+  color: var(--ink);
+  scale: 1.06;
+  animation-play-state: paused;
+}
+.tags li:hover span::before { background: var(--ink); }
+.spark {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: -1;
+  color: var(--spark);
+  font: 700 0.875rem/1 ui-monospace, Consolas, monospace;
+  pointer-events: none;
+  user-select: none;
+}
+.spark:empty {
+  width: 0.9rem;
+  height: 2.5px;
+  border-radius: 2px;
+  background: currentColor;
+  box-shadow: 0 0 4px rgb(156 131 166 / 0.6);
+}
+
 .t1 { top: 1%; right: 72%; rotate: -9deg; }
 .t2 { top: 6%; left: 86%; rotate: 8deg; }
 .t3 { top: 40%; right: 92%; rotate: -6deg; }
@@ -243,7 +314,7 @@ h1 {
   letter-spacing: -0.045em;
   line-height: 1.1;
 }
-.role { max-width: 25rem; margin: 0.5rem 0 1.5rem; line-height: 1.55; }
+.role { max-width: 25rem; margin: 0.5rem 0 3.4rem; line-height: 1.55; }
 
 .years {
   position: absolute;
@@ -429,7 +500,7 @@ h1 {
 .contact { text-align: center; }
 .contact h2 { font-size: clamp(2rem, 4.4vw, 3.5rem); }
 .contact > p:not(.copy-status) { max-width: 54ch; margin: 1rem auto 0; }
-.contact-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 2rem; }
+.contact-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 3.75rem; }
 .copy-status { min-height: 1.7em; margin-top: 0.75rem; color: var(--paper); }
 
 footer {
