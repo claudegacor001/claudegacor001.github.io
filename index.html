@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Raka Pradipta, penguji keamanan siber | claudegacor001</title>
+  <meta name="description" content="Portofolio Raka Pradipta: pengujian penetrasi, red team, keamanan cloud, dan respons insiden. Seluruh data di situs ini fiktif.">
+  <meta name="theme-color" content="#9c83a6">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Raka Pradipta, penguji keamanan siber">
+  <meta property="og:description" content="Pengujian penetrasi, red team, keamanan cloud, dan respons insiden.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#isi">Lewati ke isi</a>
+
+  <header class="bar wrap">
+      <a class="brand" href="#top" id="top">claudegacor001</a>
+      <nav aria-label="Navigasi utama">
+        <a href="#profil">Profil</a>
+        <a href="#proyek">Proyek</a>
+        <a href="#keahlian">Keahlian</a>
+        <a href="#kontak">Kontak</a>
+      </nav>
+  </header>
+
+  <main id="isi">
+  <div class="hero">
+    <div class="hero-main wrap">
+      <h1>Raka Pradipta</h1>
+      <div class="hero-row">
+        <p class="lead">Saya menguji keamanan jaringan, aplikasi, dan cloud dengan izin pemiliknya, lalu membantu tim mereka menutup celahnya.</p>
+        <a class="button" href="#proyek">Lihat proyek</a>
+      </div>
+    </div>
+
+    <section class="attack" aria-labelledby="attack-title">
+      <div class="attack-head wrap">
+        <h2 id="attack-title">Coba putus serangan ini</h2>
+        <p id="attack-status" aria-live="polite">Pilih satu langkah untuk memasang perbaikannya.</p>
+      </div>
+      <ol class="stairs">
+        <li>
+          <button type="button" aria-pressed="false" data-fix="Lampiran HTML dan ISO diblokir di gerbang email. Umpan tidak pernah sampai ke staf.">
+            <span class="step-name">Email phishing</span>
+            <span class="step-text">Seorang staf membuka tagihan palsu dan mengetik kata sandinya.</span>
+            <span class="step-action">Pasang perbaikan</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" aria-pressed="false" data-fix="VPN meminta kunci FIDO2. Kata sandi curian saja tidak cukup untuk masuk.">
+            <span class="step-name">Akses VPN</span>
+            <span class="step-text">Kata sandi curian diterima tanpa faktor kedua.</span>
+            <span class="step-action">Pasang perbaikan</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" aria-pressed="false" data-fix="Akun servis memakai gMSA. Kata sandinya panjang, acak, dan diganti otomatis oleh domain.">
+            <span class="step-name">Akun servis</span>
+            <span class="step-text">Kata sandi lemah dipecahkan secara luring.</span>
+            <span class="step-action">Pasang perbaikan</span>
+          </button>
+        </li>
+        <li class="target">
+          <div>
+            <span class="step-name">Domain admin</span>
+            <span class="step-text" id="target-text">Penyerang menguasai seluruh jaringan.</span>
+          </div>
+        </li>
+      </ol>
+    </section>
+  </div>
+
+  <section id="profil" class="band band-ink">
+    <div class="wrap profile">
+      <h2>Profil</h2>
+      <div class="prose">
+        <p>Saya mulai sebagai administrator jaringan di Bandung. Pada 2018, sebuah server cadangan yang saya kelola dibobol lewat kata sandi bawaan. Saya menghabiskan tiga hari membaca log untuk mencari tahu caranya, dan sejak itu pindah jalur ke keamanan.</p>
+        <p>Sekarang saya memimpin pengujian untuk bank, rumah sakit, dan perusahaan teknologi. Laporan saya selalu berisi langkah reproduksi, urutan perbaikan, dan hasil uji ulang.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Lokasi</dt><dd>Bandung, bisa bekerja jarak jauh</dd></div>
+        <div><dt>Bahasa</dt><dd>Indonesia dan Inggris</dd></div>
+        <div><dt>Jadwal</dt><dd>Menerima proyek mulai Februari 2027</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="proyek" class="band band-night">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Proyek</h2>
+        <p>Nama klien disamarkan. Buka tiap proyek untuk melihat jalur masuknya dan di titik mana jalur itu diputus.</p>
+      </div>
+
+      <div class="projects">
+        <details open>
+          <summary>
+            <span class="p-year">2026</span>
+            <span class="p-title">Simulasi serangan enam minggu di bank daerah</span>
+            <span class="p-type">Red team</span>
+          </summary>
+          <div class="p-body">
+            <div class="prose">
+              <p>Bank ini ingin tahu apakah tim SOC mereka bisa melihat penyerang yang sabar. Hanya tiga orang di pihak klien yang tahu simulasi sedang berjalan.</p>
+              <p>Saya menelepon helpdesk, mengaku sebagai pegawai cabang, dan meminta reset MFA. Dari sana saya mencapai lingkungan uji sistem pembayaran pada hari kesembilan tanpa memicu alarm.</p>
+              <p class="result">Helpdesk kini memverifikasi pegawai lewat atasan langsung. Pada simulasi ulang, SOC mendeteksi reset mencurigakan dalam 11 menit.</p>
+            </div>
+            <ol class="path" aria-label="Jalur serangan">
+              <li>Telepon ke helpdesk</li>
+              <li class="cut">Reset MFA tanpa verifikasi <em>Diputus di sini</em></li>
+              <li>Komputer kerja admin</li>
+              <li>Lingkungan uji pembayaran</li>
+            </ol>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            <span class="p-year">2026</span>
+            <span class="p-title">Audit izin AWS di perusahaan logistik</span>
+            <span class="p-type">Keamanan cloud</span>
+          </summary>
+          <div class="p-body">
+            <div class="prose">
+              <p>Perusahaan ini punya 214 role IAM di empat akun AWS. Sebagian dibuat oleh pegawai yang sudah keluar, dan tidak ada yang berani menghapusnya.</p>
+              <p>Saya memetakan pemakaian tiap role dari CloudTrail selama 90 hari. Satu role CI ternyata bisa mengubah kebijakannya sendiri, sehingga kunci yang bocor dari satu repositori cukup untuk mengambil alih akun produksi.</p>
+              <p class="result">Tim menghapus 61 role dan mengganti kunci statis di CI dengan OIDC. Tidak ada gangguan layanan selama perubahan.</p>
+            </div>
+            <ol class="path" aria-label="Jalur serangan">
+              <li class="cut">Kunci statis di repositori <em>Diputus di sini</em></li>
+              <li>Role CI</li>
+              <li>Ubah kebijakan sendiri</li>
+              <li>Akun produksi</li>
+            </ol>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            <span class="p-year">2025</span>
+            <span class="p-title">Uji API marketplace fesyen</span>
+            <span class="p-type">Pentest aplikasi</span>
+          </summary>
+          <div class="p-body">
+            <div class="prose">
+              <p>Pengujian dua minggu pada API seluler menjelang promosi akhir tahun. Nomor invoice di aplikasi ini berurutan, dan server tidak memeriksa siapa yang memintanya.</p>
+              <p>Dengan satu akun pembeli biasa, saya bisa membuka invoice pembeli lain, lengkap dengan alamat dan nomor telepon. Saya berhenti setelah lima contoh dan langsung menelepon tim klien.</p>
+              <p class="result">Celah ditutup dalam tiga hari. Klien juga menambahkan uji otorisasi otomatis untuk 47 endpoint di pipeline mereka.</p>
+            </div>
+            <ol class="path" aria-label="Jalur serangan">
+              <li>Akun pembeli biasa</li>
+              <li>Nomor invoice berurutan</li>
+              <li class="cut">API tanpa cek kepemilikan <em>Diputus di sini</em></li>
+              <li>Data pembeli lain</li>
+            </ol>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            <span class="p-year">2025</span>
+            <span class="p-title">Pemulihan ransomware di rumah sakit</span>
+            <span class="p-type">Respons insiden</span>
+          </summary>
+          <div class="p-body">
+            <div class="prose">
+              <p>Rumah sakit menelepon pukul dua pagi. Layar pendaftaran terkunci, dan petugas kembali memakai formulir kertas.</p>
+              <p>Penyerang masuk lewat RDP yang terbuka ke internet, lalu memakai satu kata sandi admin yang sama di semua server. Saya memimpin isolasi jaringan, menyimpan bukti forensik, dan menyusun urutan pemulihan bersama tim medis.</p>
+              <p class="result">Sebanyak 38 server pulih dalam empat hari dari cadangan luring. Rumah sakit tidak membayar tebusan.</p>
+            </div>
+            <ol class="path" aria-label="Jalur serangan">
+              <li class="cut">RDP terbuka ke internet <em>Diputus di sini</em></li>
+              <li>Kata sandi admin seragam</li>
+              <li>Server pendaftaran</li>
+              <li>Enkripsi massal</li>
+            </ol>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            <span class="p-year">2024</span>
+            <span class="p-title">Pemisahan jaringan mesin di pabrik semen</span>
+            <span class="p-type">Keamanan OT</span>
+          </summary>
+          <div class="p-body">
+            <div class="prose">
+              <p>Panel kendali tungku berada di jaringan yang sama dengan Wi-Fi kantor. Laptop vendor yang datang untuk perawatan bisa menjangkau keduanya.</p>
+              <p>Pabrik tidak boleh berhenti, jadi saya merekam lalu lintas secara pasif selama dua minggu sebelum mengusulkan aturan firewall. Pemindaian aktif hanya saya lakukan di mesin cadangan.</p>
+              <p class="result">Jaringan dibagi menjadi lima zona. Vendor sekarang masuk lewat satu jump host dan sesinya direkam.</p>
+            </div>
+            <ol class="path" aria-label="Jalur serangan">
+              <li>Laptop vendor</li>
+              <li class="cut">Jaringan kantor yang menyatu <em>Diputus di sini</em></li>
+              <li>Panel operator</li>
+              <li>Kendali tungku</li>
+            </ol>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            <span class="p-year">2024</span>
+            <span class="p-title">Jejak Izin, pemeta jalur eskalasi IAM</span>
+            <span class="p-type">Alat buatan sendiri</span>
+          </summary>
+          <div class="p-body">
+            <div class="prose">
+              <p>Alat baris perintah berbasis Python yang membaca kebijakan IAM dan menggambar jalur dari satu identitas ke hak admin. Saya membuatnya karena membaca ratusan berkas JSON satu per satu memakan waktu berhari-hari.</p>
+              <p>Alat ini hanya membaca. Kredensialnya cukup memakai izin <code>SecurityAudit</code>, dan hasilnya disimpan di komputer pengguna.</p>
+              <p class="result">Memeriksa akun dengan 200 role dalam sekitar empat menit. Saya memakainya di setiap audit cloud sejak 2024.</p>
+            </div>
+            <ol class="path" aria-label="Cara kerja alat">
+              <li>Baca kebijakan IAM</li>
+              <li>Susun graf izin</li>
+              <li>Cari jalur ke admin</li>
+              <li>Tunjukkan izin yang perlu dicabut</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="keahlian" class="band band-dusk">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Keahlian</h2>
+      </div>
+      <dl class="skills">
+        <div>
+          <dt>Aplikasi web dan API</dt>
+          <dd>Otorisasi, alur bisnis, autentikasi, dan tinjauan kode</dd>
+          <dd class="tools">Burp Suite, Semgrep, ffuf</dd>
+        </div>
+        <div>
+          <dt>Jaringan dan Active Directory</dt>
+          <dd>Pengujian internal, Kerberos, dan pergerakan lateral</dd>
+          <dd class="tools">Nmap, BloodHound, Impacket</dd>
+        </div>
+        <div>
+          <dt>Cloud</dt>
+          <dd>IAM, konfigurasi AWS dan GCP, serta keamanan pipeline</dd>
+          <dd class="tools">Prowler, CloudTrail, Terraform</dd>
+        </div>
+        <div>
+          <dt>Respons insiden</dt>
+          <dd>Triase, forensik memori dan disk, serta rencana pemulihan</dd>
+          <dd class="tools">Velociraptor, Volatility, Wireshark</dd>
+        </div>
+        <div>
+          <dt>Pelaporan</dt>
+          <dd>Penilaian risiko CVSS 4.0, presentasi direksi, dan uji ulang</dd>
+          <dd class="tools">Python, Markdown, Git</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="pengalaman" class="band band-plum">
+    <div class="wrap career">
+      <div>
+        <h2>Pengalaman</h2>
+        <ol class="jobs">
+          <li>
+            <h3>Konsultan keamanan independen</h3>
+            <p class="when">2024 sampai sekarang</p>
+            <p>Memimpin pentest, red team, dan audit cloud untuk klien di Indonesia dan Singapura.</p>
+          </li>
+          <li>
+            <h3>Penguji penetrasi senior, konsultan keamanan di Jakarta</h3>
+            <p class="when">2021 sampai 2024</p>
+            <p>Mengerjakan 70 pengujian dan membimbing empat penguji junior.</p>
+          </li>
+          <li>
+            <h3>Analis SOC, penyedia layanan internet</h3>
+            <p class="when">2018 sampai 2021</p>
+            <p>Menulis aturan deteksi dan menangani insiden pada giliran malam.</p>
+          </li>
+        </ol>
+      </div>
+      <div>
+        <h2>Sertifikasi</h2>
+        <ul class="certs">
+          <li><span>OSCP</span><span>2020</span></li>
+          <li><span>CRTO</span><span>2022</span></li>
+          <li><span>GCFA</span><span>2023</span></li>
+          <li><span>AWS Certified Security</span><span>2024</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontak" class="band band-mauve">
+    <div class="wrap contact">
+      <h2>Ada sistem yang perlu diuji?</h2>
+      <p>Kirim ruang lingkup singkat dan tanggal yang diinginkan. Jangan sertakan kata sandi atau detail celah di email pertama.</p>
+      <div class="mail">
+        <a href="mailto:raka@example.com">raka@example.com</a>
+        <button type="button" class="button" id="copy" data-email="raka@example.com">Salin alamat</button>
+        <span id="copy-status" role="status"></span>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <footer class="wrap">
+      <p>Situs contoh. Nama, klien, pengalaman, sertifikasi, dan angka di halaman ini fiktif.</p>
+      <a href="#top">Kembali ke atas</a>
+  </footer>
+</body>
+</html>
